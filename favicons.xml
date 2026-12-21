@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>PLG_SYSTEM_FAVICONS</name>
+    <author>Anton Majoroff</author>
+    <creationDate>2026-12-04</creationDate>
+    <copyright>Copyright (C) 2026 joomla.center. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorEmail>info@joomla.center</authorEmail>
+    <authorUrl>https://joomcenter.net</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_FAVICONS_XML_DESCRIPTION</description>
+    <namespace path="src">JoomlaCenter\Plugin\System\Favicons</namespace>
+    <scriptfile>script.php</scriptfile>
+
+    <files>
+        <folder plugin="favicons">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+        <filename>script.php</filename>
+        <filename>LICENSE.txt</filename>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_favicons.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_favicons.sys.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_favicons.ini</language>
+        <language tag="ru-RU">language/ru-RU/plg_system_favicons.sys.ini</language>
+    </languages>
+    <media destination="plg_system_favicons" folder="media">
+        <filename>index.html</filename>
+        <folder>generated</folder>
+    </media>
+    <updateservers>
+        <server type="extension" priority="1" name="Favicons updates">https://joomla.center/update?element=favicons</server>
+    </updateservers>
+    <changelogurl>https://joomla.center/changelog?element=favicons</changelogurl>
+
+    <config>
+        <fields name="params" addfieldprefix="JoomlaCenter\Plugin\System\Favicons\Field">
+            <fieldset name="basic">
+                <field name="disable_other_icons" type="radio" label="PLG_SYSTEM_FAVICONS_DISABLE_OTHER_ICONS"
+                    description="PLG_SYSTEM_FAVICONS_DISABLE_OTHER_ICONS_DESC" default="1" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="auto_fit" type="radio" label="PLG_SYSTEM_FAVICONS_AUTO_FIT"
+                    description="PLG_SYSTEM_FAVICONS_AUTO_FIT_DESC" default="0" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="background" type="color" label="PLG_SYSTEM_FAVICONS_BACKGROUND"
+                    description="PLG_SYSTEM_FAVICONS_BACKGROUND_DESC" default="#ffffff" filter="string"
+                    showon="auto_fit:1" />
+                <field name="separator_auto_fit" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="png_enabled" type="iconenabled" source="png" label="PLG_SYSTEM_FAVICONS_PNG"
+                    description="PLG_SYSTEM_FAVICONS_PNG_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="png" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="png_enabled:1" />
+                <field name="separator_png" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="svg_enabled" type="iconenabled" source="svg" label="PLG_SYSTEM_FAVICONS_SVG"
+                    description="PLG_SYSTEM_FAVICONS_SVG_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="svg" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="svg_enabled:1" />
+                <field name="separator_svg" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="ico_enabled" type="iconenabled" source="ico" label="PLG_SYSTEM_FAVICONS_ICO"
+                    description="PLG_SYSTEM_FAVICONS_ICO_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="ico" type="media" types="images,documents" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="ico_enabled:1" />
+                <field name="separator_ico" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="apple_enabled" type="iconenabled" source="apple" label="PLG_SYSTEM_FAVICONS_APPLE"
+                    description="PLG_SYSTEM_FAVICONS_APPLE_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="apple" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="apple_enabled:1" />
+                <field name="prepared" type="preparedicons" hidden="true" default="[]" filter="raw" />
+            </fieldset>
+            <fieldset name="pwa" label="PLG_SYSTEM_FAVICONS_PWA">
+                <field name="pwa_info" type="note" description="PLG_SYSTEM_FAVICONS_PWA_DESC" class="alert alert-info" />
+                <field name="pwa192_enabled" type="iconenabled" source="pwa192" label="PLG_SYSTEM_FAVICONS_PWA192"
+                    filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="pwa192" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="pwa192_enabled:1" />
+                <field name="separator_pwa192" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="pwa512_enabled" type="iconenabled" source="pwa512" label="PLG_SYSTEM_FAVICONS_PWA512"
+                    description="PLG_SYSTEM_FAVICONS_PWA512_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="pwa512" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="pwa512_enabled:1" />
+                <field name="separator_pwa512" type="spacer" hr="true" class="w-100 my-1" parentclass="stack mb-2" />
+                <field name="maskable_enabled" type="iconenabled" source="maskable" label="PLG_SYSTEM_FAVICONS_MASKABLE"
+                    description="PLG_SYSTEM_FAVICONS_MASKABLE_DESC" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="maskable" type="media" types="images" label="PLG_SYSTEM_FAVICONS_IMAGE_FILE"
+                    preview="tooltip" showon="maskable_enabled:1" />
+                <field name="maskable_padding" type="radio" label="PLG_SYSTEM_FAVICONS_MASKABLE_PADDING"
+                    description="PLG_SYSTEM_FAVICONS_MASKABLE_PADDING_DESC" default="1" filter="integer"
+                    layout="joomla.form.field.radio.switcher" class="form-control-success" showon="auto_fit:1[AND]maskable_enabled:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
